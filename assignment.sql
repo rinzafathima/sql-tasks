@@ -1,0 +1,11 @@
+use rasha;
+create table customer1(customer_id int primary key,customer_name varchar(50),city varchar(50),email varchar(50));
+create table order11(order_id int ,customer_id int,foreign key(customer_id) references customer1(customer_id),orderdate date ,product varchar(50),amount int ,orderstatus varchar(50));
+select *from customer1;
+select *from order11;
+select customer1.customer_name,customer1.city,order11.amount from customer1 inner join order11 on  order11.customer_id=customer1.customer_id;
+select customer1.customer_name,order11.product from customer1 inner join order11 where amount>3000;
+select customer1.customer_name,order11.product,order11.amount from customer1 inner join order11 where amount>3000;
+select customer1.customer_name,order11.order_id,order11.product from customer1 left join order11 on order11.customer_id=customer1.customer_id;
+select order11.order_id,customer1.customer_name,customer1.city from order11 inner join customer1 on order11.customer_id=customer1.customer_id;
+select customer1.customer_name,order11.product from customer1 cross join order11;

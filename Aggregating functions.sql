@@ -1,0 +1,18 @@
+use rasha;
+select * from Sales;
+select OrderId,OrderDate,Product,Quantity from Sales;
+alter table Sales modify column OrderDate date;
+select *from Sales where TotalAmount>20000;
+select *from Sales where Product ="Laptop";
+select sum(TotalAmount) from Sales;
+select sum(TotalAmount) as Total from Sales;
+select avg(TotalAmount) as average from Sales;
+select count(*) as Count from Sales;
+select min(Quantity) as Min From Sales;
+select max(Quantity) as Max from Sales;
+select product,TotalAmount from Sales;
+select *from Sales order by TotalAmount asc;
+select Product,Quantity from Sales order by Quantity asc;
+select product,sum(TotalAmount) from Sales Group by product;
+select customer,avg(TotalAmount) as AverageAmount from Sales group by customer;
+select Product,sum(Quantity) from Sales group by product order by sum(Quantity);

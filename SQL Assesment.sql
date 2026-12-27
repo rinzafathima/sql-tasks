@@ -1,0 +1,11 @@
+create database exam;
+use exam;
+create table Employee(EmployeeID int primary key,EmployeeName varchar(50) not null,Age int,Email varchar(50) unique,department varchar(50) default "DataAnalytics",salary int not null);
+insert into Employee(EmployeeID,EmployeeName,Age,Email,Salary)values(101,"Rasha",21,"rasha@gmail.com",50000),(102,"Rinza",24,"rinza@gmail.com",55000),(103,"Hasna",25,"hasna@gmail.com",60000),(104,"Safna",22,"safna@gmail.com",65000);
+select *from Employee;
+select *from ElectronicsSales;
+select *from ElectronicsSales order by totalamount desc;
+select product,sum(totalamount) as totalrevenue from ElectronicsSales group by product;
+select product,sum(totalamount) as totalrevenue from ElectronicsSales group by product order by totalrevenue;
+select city,avg(totalamount) as averagesales from ElectronicsSales group by city;
+select customer,sum(totalamount)as totalspending from ElectronicsSales group by customer order by totalspending desc;

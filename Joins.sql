@@ -1,0 +1,12 @@
+use rasha;
+create table customerr(customer_id int primary key,customer_name varchar(50));
+create table orderr(order_id int,customer_name varchar(50),customer_id int,foreign key(customer_id) references customerr(customer_id));
+insert into customerr values(101,"Anu"),(102,"Rasha"),(103,"Muzammil"),(104,"Marsha"),(105,"Rinza"),(106,"Shanib");
+insert into orderr values(001,"Phone",101),(002,"Laptop",102),(003,"TV",103),(004,"Speaker",104),(005,"Phone",105),(006,"TV",101),(007,"Monitor",102),(008,"TV",103),(009,"Speaker",105),(010,"Phone",102);
+alter table orderr rename column customer_name to Product_name;
+select *from customerr;
+select *from orderr;
+select orderr.order_id,customerr.customer_name from orderr inner join customerr on orderr.customer_id=customerr.customer_id;
+select orderr.order_id,customerr.customer_name from customerr left join orderr on orderr.customer_id=customerr.customer_id;
+select * from customerr left join orderr on orderr.customer_id=customerr.customer_id union select * from customerr right join orderr on orderr.customer_id=customerr.customer_id;
+select *from customerr cross join orderr;

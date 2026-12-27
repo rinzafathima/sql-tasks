@@ -1,0 +1,30 @@
+use exam;
+select upper(product) from electronicssales;
+select distinct upper(product) from electronicssales ;
+select lower(customer) from electronicssales;
+select length(customer) from electronicssales;
+select * from electronicssales;
+select concat(customer, " is from " ,city) from electronicssales;
+select substring(customer,1,3) from electronicssales;
+select left(customer,3)as leftname from electronicssales;
+select right(customer,2) from electronicssales;
+select ("  Rahul  ");
+select trim("  Rahul  ");
+select replace(customer,"a","@") from electronicssales;
+select reverse(customer) from electronicssales;
+select instr(customer,"a")as position from electronicssales;
+select now();
+select curdate();
+select curtime();
+select * from Sales;
+select year(orderdate) from Sales;
+select month(orderdate) from Sales;
+select monthname(orderdate) from Sales;
+select day(orderdate) from Sales;
+select dayname(orderdate) from Sales;
+select datediff(orderdate,"2026-11-12") from Sales;
+select date_add(orderdate,interval 2 day) from Sales;
+select date_sub(orderdate,interval 10 day) from Sales;
+select last_day(orderdate)  from Sales;
+
+
